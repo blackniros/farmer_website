@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kisan Connect - Direct Market Access & Smart Agri-Tech</title>
+  <meta name="description" content="Empowering Indian farmers with direct marketplace linkages, live mandi prices, AI plant disease detection, and agro-meteorological advisories.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d'
+            },
+            harvest: {
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col page-container">
+
+  <!-- TOP HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-green-800 flex items-center justify-center text-white shadow-md shadow-emerald-200">
+            <i data-lucide="sprout" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+          </div>
+          <div>
+            <span class="text-xl sm:text-2xl font-black text-emerald-800 tracking-tight block leading-none" data-i18n="app_title">Kisan Connect</span>
+            <span class="text-[10px] sm:text-xs font-semibold text-emerald-600 uppercase tracking-wider block mt-0.5">Krishi Portal 2026</span>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#home" data-target="home" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition" data-i18n="nav_home">Home</a>
+          <a href="#dashboard" data-target="dashboard" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition" data-i18n="nav_dashboard">Dashboard</a>
+          <a href="#marketplace" data-target="marketplace" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition" data-i18n="nav_marketplace">Marketplace</a>
+          <a href="#my-crops" data-target="my-crops" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition" data-i18n="nav_my_crops">My Crops</a>
+          <a href="#diagnosis" data-target="diagnosis" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition flex items-center gap-1">
+            <span data-i18n="nav_diagnosis">Disease Doctor</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          </a>
+          <a href="#mandi" data-target="mandi" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition" data-i18n="nav_mandi">Mandi Rates</a>
+          <a href="#market-intel" data-target="market-intel" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition" data-i18n="nav_market_intel">Market Intel</a>
+          <a href="#fpo-storage" data-target="fpo-storage" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition" data-i18n="nav_fpo_storage">FPO & Exports</a>
+          <a href="#schemes" data-target="schemes" class="nav-link px-3 py-2 text-sm font-semibold rounded-lg transition" data-i18n="nav_schemes">Govt Schemes</a>
+        </nav>
+
+        <!-- Right Action Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- Multilingual Language Selector -->
+          <div class="relative flex items-center bg-slate-100 rounded-xl px-2.5 py-1.5 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700">
+            <i data-lucide="languages" class="w-4 h-4 text-emerald-700 mr-1.5 shrink-0"></i>
+            <select id="language-selector" class="bg-transparent border-none outline-none font-bold text-slate-800 cursor-pointer pr-2">
+              <option value="en">English (EN)</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
+          </div>
+
+          <!-- AI & API Docs Link -->
+          <a href="/docs" target="_blank" class="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold hover:bg-purple-100 transition">
+            <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+            <span>AI / API Docs</span>
+          </a>
+
+          <!-- Auth Status Buttons -->
+          <button id="nav-login-btn" onclick="openModal('auth-modal')" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold rounded-xl transition shadow-sm flex items-center gap-1.5">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span data-i18n="nav_login">Login / Register</span>
+          </button>
+
+          <div id="user-badge" class="hidden flex items-center gap-2 pl-2">
+            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs flex items-center justify-center border border-emerald-300">
+              <span id="user-display-name">K</span>
+            </div>
+            <button id="nav-logout-btn" onclick="logout()" title="Logout" class="p-2 text-slate-500 hover:text-rose-600 rounded-lg hover:bg-slate-100 transition">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LIVE MANDI TICKER MARQUEE -->
+    <div class="bg-emerald-900 text-emerald-100 py-1.5 px-4 text-xs overflow-hidden flex items-center border-t border-emerald-800">
+      <div class="flex items-center gap-1.5 shrink-0 pr-4 font-bold bg-emerald-950/80 px-2 py-0.5 rounded text-emerald-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-indicator"></span>
+        <span>LIVE MANDI:</span>
+      </div>
+      <div class="marquee-container w-full">
+        <div id="mandi-ticker-content" class="marquee-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN BODY CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- ============================================== -->
+    <!-- VIEW 1: HOME / LANDING -->
+    <!-- ============================================== -->
+    <section id="view-home" class="page-view space-y-12">
+      
+      <!-- HERO BANNER -->
+      <div class="relative rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-950 text-white overflow-hidden p-6 sm:p-12 lg:p-16 shadow-xl border border-emerald-700/50">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="relative z-10 max-w-3xl space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> 100% Direct Farmer to Buyer Linkage
+          </div>
+          
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight" data-i18n="hero_title">
+            Sell Direct. Get Best Price. Farm Smarter.
+          </h1>
+          
+          <p class="text-emerald-100 text-sm sm:text-lg font-normal leading-relaxed max-w-2xl" data-i18n="hero_sub">
+            Connect directly with verified wholesale buyers across India, check live mandi rates, receive real-time weather agro-advisories, and diagnose plant diseases with AI.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="openModal('add-crop-modal')" class="px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base rounded-2xl transition transform active:scale-95 shadow-lg shadow-amber-500/30 flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-5 h-5"></i>
+              <span data-i18n="btn_list_crop">+ Sell Harvest Now</span>
+            </button>
+            <button onclick="navigateTo('marketplace')" class="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base rounded-2xl backdrop-blur-md border border-white/20 transition flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              <span data-i18n="btn_browse_market">Browse Marketplace</span>
+            </button>
+            <button onclick="navigateTo('diagnosis')" class="px-5 py-3.5 bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base rounded-2xl border border-emerald-500/40 transition flex items-center gap-2">
+              <i data-lucide="scan" class="w-5 h-5"></i>
+              <span data-i18n="btn_check_disease">Scan Crop Leaf</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex absolute right-12 bottom-12 flex-col gap-4">
+          <div class="glass-panel p-4 rounded-2xl text-slate-900 shadow-xl max-w-xs flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-black">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 font-bold block">Average Farmer Gain</span>
+              <span class="text-xl font-black text-emerald-800">+18% Profit</span>
+              <span class="text-[10px] text-slate-400 block">vs local middlemen cuts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEY STATS COUNTERS -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="boxes" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span id="stat-val-crops" class="text-2xl sm:text-3xl font-black text-slate-900">12</span>
+            <span class="text-xs text-slate-500 block font-medium" data-i18n="stat_crops">Active Harvest Listings</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span id="stat-val-farmers" class="text-2xl sm:text-3xl font-black text-slate-900">250+</span>
+            <span class="text-xs text-slate-500 block font-medium" data-i18n="stat_farmers">Verified Farmers</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+            <i data-lucide="store" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span id="stat-val-mandis" class="text-2xl sm:text-3xl font-black text-slate-900">45</span>
+            <span class="text-xs text-slate-500 block font-medium" data-i18n="stat_mandis">APMC Mandis Covered</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+            <i data-lucide="handshake" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span id="stat-val-inquiries" class="text-2xl sm:text-3xl font-black text-slate-900">80+</span>
+            <span class="text-xs text-slate-500 block font-medium" data-i18n="stat_inquiries">Direct Buyer Deals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTION MODULE CARDS -->
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900">Explore Kisan Services</h2>
+            <p class="text-sm text-slate-500">Everything a progressive farmer needs on a single platform</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div onclick="navigateTo('marketplace')" class="agri-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm cursor-pointer group">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">
+              <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-1">Direct Crop Market</h3>
+            <p class="text-xs text-slate-500 mb-4">Sell wheat, paddy, cotton, vegetables directly to wholesale buyers without commission.</p>
+            <span class="text-xs font-bold text-emerald-700 flex items-center gap-1 group-hover:translate-x-1 transition">
+              Browse Crops &rarr;
+            </span>
+          </div>
+
+          <div onclick="navigateTo('diagnosis')" class="agri-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm cursor-pointer group">
+            <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center mb-4 group-hover:bg-rose-600 group-hover:text-white transition">
+              <i data-lucide="scan-eye" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-1">AI Crop Doctor</h3>
+            <p class="text-xs text-slate-500 mb-4">Snap a leaf photo to diagnose fungal rust, blight, pest attacks, and get organic remedies.</p>
+            <span class="text-xs font-bold text-rose-700 flex items-center gap-1 group-hover:translate-x-1 transition">
+              Scan Leaf Now &rarr;
+            </span>
+          </div>
+
+          <div onclick="navigateTo('mandi')" class="agri-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm cursor-pointer group">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4 group-hover:bg-amber-600 group-hover:text-white transition">
+              <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-1">Mandi Price Discovery</h3>
+            <p class="text-xs text-slate-500 mb-4">Check daily modal rates, minimum and maximum commodity rates across major APMCs.</p>
+            <span class="text-xs font-bold text-amber-700 flex items-center gap-1 group-hover:translate-x-1 transition">
+              View Today's Rates &rarr;
+            </span>
+          </div>
+
+          <div onclick="navigateTo('schemes')" class="agri-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm cursor-pointer group">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition">
+              <i data-lucide="landmark" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-1">Govt Schemes & Subsidies</h3>
+            <p class="text-xs text-slate-500 mb-4">Check eligibility for PM-Kisan, KUSUM solar pump subsidy, PMFBY crop insurance, and KCC loans.</p>
+            <span class="text-xs font-bold text-blue-700 flex items-center gap-1 group-hover:translate-x-1 transition">
+              Check Subsidies &rarr;
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- VIEW 2: DASHBOARD (WEATHER & ADVISORY) -->
+    <!-- ============================================== -->
+    <section id="view-dashboard" class="page-view hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900" data-i18n="nav_dashboard">Farmer Dashboard</h2>
+          <p class="text-sm text-slate-500">Live agro-meteorological advisory and market pulse</p>
+        </div>
+        
+        <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm text-xs sm:text-sm font-bold">
+          <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i>
+          <span class="text-slate-500">District:</span>
+          <select id="weather-location-select" class="bg-transparent border-none outline-none font-bold text-slate-800 cursor-pointer">
+            <option value="Trichy, Tamil Nadu">Trichy / Tiruchirappalli (Tamil Nadu)</option>
+            <option value="Madurai, Tamil Nadu">Madurai (Tamil Nadu)</option>
+            <option value="Ludhiana, Punjab">Ludhiana (Punjab)</option>
+            <option value="Amritsar, Punjab">Amritsar (Punjab)</option>
+            <option value="Karnal, Haryana">Karnal (Haryana)</option>
+            <option value="Indore, Madhya Pradesh">Indore (Madhya Pradesh)</option>
+            <option value="Nashik, Maharashtra">Nashik (Maharashtra)</option>
+            <option value="Bareilly, Uttar Pradesh">Bareilly (Uttar Pradesh)</option>
+            <option value="Kolar, Karnataka">Kolar (Karnataka)</option>
+            <option value="Rajkot, Gujarat">Rajkot (Gujarat)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-gradient-to-br from-emerald-700 to-green-900 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span id="weather-loc-label" class="text-xs font-bold px-3 py-1 rounded-full bg-white/20 backdrop-blur-md">Ludhiana, Punjab</span>
+              <i data-lucide="sun" class="w-8 h-8 text-amber-300"></i>
+            </div>
+            
+            <div class="my-6">
+              <span id="weather-temp-val" class="text-5xl font-black tracking-tight">28°C</span>
+              <span id="weather-condition-val" class="block text-emerald-200 text-sm font-medium mt-1">Sunny & Clear</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-4 border-t border-emerald-600/60 text-center text-xs">
+            <div>
+              <span class="text-emerald-200 block text-[10px]" data-i18n="weather_humidity">Humidity</span>
+              <span id="weather-humidity-val" class="font-bold text-sm">52%</span>
+            </div>
+            <div>
+              <span class="text-emerald-200 block text-[10px]" data-i18n="weather_wind">Wind</span>
+              <span id="weather-wind-val" class="font-bold text-sm">12 km/h</span>
+            </div>
+            <div>
+              <span class="text-emerald-200 block text-[10px]" data-i18n="weather_rain_chance">Rain</span>
+              <span id="weather-rain-val" class="font-bold text-sm">10%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2" data-i18n="dash_weather_title">
+                <i data-lucide="calendar-check" class="w-5 h-5 text-emerald-600"></i>
+                <span>Actionable Farming Advisories for Today</span>
+              </h3>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Krishi Vigyan Kendra</span>
+            </div>
+
+            <div id="weather-advisories-list" class="space-y-3"></div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">3-Day Agricultural Outlook:</span>
+            <div id="weather-forecast-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="inbox" class="w-5 h-5 text-emerald-600"></i>
+              <span data-i18n="dash_incoming_inquiries">Recent Buyer Inquiries</span>
+            </h3>
+            <button onclick="navigateTo('my-crops')" class="text-xs font-bold text-emerald-700 hover:underline">Manage Listings</button>
+          </div>
+          
+          <div id="dashboard-inquiries-list" class="space-y-3">
+            <p class="text-xs text-slate-400 py-6 text-center">Login to view direct inquiries received for your crops.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <i data-lucide="zap" class="w-5 h-5 text-amber-500"></i>
+              <span>Quick Farm Operations</span>
+            </h3>
+            
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <button onclick="openModal('add-crop-modal')" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-left transition flex flex-col justify-between h-28 border border-emerald-200">
+                <i data-lucide="plus-circle" class="w-6 h-6 text-emerald-700"></i>
+                <span>Post New Crop for Sale</span>
+              </button>
+              
+              <button onclick="navigateTo('diagnosis')" class="p-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-900 font-bold text-left transition flex flex-col justify-between h-28 border border-rose-200">
+                <i data-lucide="scan" class="w-6 h-6 text-rose-700"></i>
+                <span>Diagnose Sick Leaf</span>
+              </button>
+              
+              <button onclick="navigateTo('mandi')" class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-left transition flex flex-col justify-between h-28 border border-amber-200">
+                <i data-lucide="line-chart" class="w-6 h-6 text-amber-700"></i>
+                <span>Check Mandi Rates</span>
+              </button>
+              
+              <button onclick="toggleChatbot()" class="p-4 rounded-2xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold text-left transition flex flex-col justify-between h-28 border border-blue-200">
+                <i data-lucide="bot" class="w-6 h-6 text-blue-700"></i>
+                <span>Ask Kisan Sahayak</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============================================== -->
+    <!-- VIEW 3: MARKETPLACE -->
+    <!-- ============================================== -->
+    <section id="view-marketplace" class="page-view hidden space-y-6">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900" data-i18n="nav_marketplace">Direct Agricultural Marketplace</h2>
+          <p class="text-sm text-slate-500">Buy fresh farm produce directly from verified farmers without middleman commissions</p>
+        </div>
+        <button onclick="openModal('add-crop-modal')" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition shadow-sm flex items-center gap-2 self-start md:self-auto">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span data-i18n="btn_list_crop">+ Sell Harvest</span>
+        </button>
+      </div>
+
+      <!-- FILTERS & SEARCH BAR -->
+      <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        
+        <!-- Search Input -->
+        <div class="relative">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="market-search-input" data-i18n-ph="market_search_ph" placeholder="Search crop name, location, farmer..." 
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:bg-white focus:border-emerald-600 focus:outline-none transition">
+        </div>
+
+        <!-- Category Pills & Price Slider -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2">
+          
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <button data-cat="all" class="market-category-btn active px-4 py-2 rounded-xl bg-emerald-600 text-white transition">All Crops</button>
+            <button data-cat="Grains" class="market-category-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grains & Paddy</button>
+            <button data-cat="Vegetables" class="market-category-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Vegetables</button>
+            <button data-cat="Pulses" class="market-category-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Pulses & Legumes</button>
+            <button data-cat="Oilseeds" class="market-category-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Oilseeds</button>
+            <button data-cat="Cash Crops" class="market-category-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cash Crops</button>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
+            <span data-i18n="market_max_price">Max Price:</span>
+            <input type="range" id="market-price-range" min="10" max="100" step="5" value="100" class="w-28 sm:w-36 accent-emerald-600 cursor-pointer">
+            <span id="market-price-display" class="font-black text-emerald-800 text-sm">₹100 / kg</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CROP LISTINGS GRID -->
+      <div id="marketplace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    </section>
+
+    <!-- ============================================== -->
+    <!-- VIEW 4: MY CROPS (FARMER CRUD) -->
+    <!-- ============================================== -->
+    <section id="view-my-crops" class="page-view hidden space-y-6">
+      
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900" data-i18n="nav_my_crops">My Harvest Listings</h2>
+          <p class="text-sm text-slate-500">Manage and track crops you have listed for buyers across India</p>
+        </div>
+        <button onclick="openModal('add-crop-modal')" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition shadow-sm flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>+ Add Crop Listing</span>
+        </button>
+      </div>
+
+      <div id="my-crops-container"></div>
+
+    </section>
+
+    <!-- ============================================== -->
+    <!-- VIEW 5: CROP DISEASE DETECTION -->
+    <!-- ============================================== -->
+    <section id="view-diagnosis" class="page-view hidden space-y-8">
+      
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Computer Vision Plant Health Diagnosis
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="disease_title">AI Plant Doctor & Disease Detection</h2>
+        <p class="text-sm text-slate-600 mt-1" data-i18n="disease_sub">
+          Upload or capture a photo of an affected leaf to receive instant diagnosis, confidence score, organic prevention, and chemical remedy guidelines.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Upload & Preview Card -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Upload Plant Photo</span>
+
+            <div class="relative w-full h-64 border-2 border-dashed border-slate-300 hover:border-emerald-600 rounded-2xl flex flex-col items-center justify-center p-4 bg-slate-50 cursor-pointer overflow-hidden transition"
+                 onclick="document.getElementById('disease-file-input').click()">
+              
+              <input type="file" id="disease-file-input" accept="image/*" class="hidden" onchange="handleDiseaseFileSelect(event)">
+              <input type="hidden" id="disease-selected-sample" value="">
+              <input type="hidden" id="disease-crop-hint" value="">
+
+              <div id="disease-upload-placeholder" class="text-center">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                  <i data-lucide="camera" class="w-7 h-7"></i>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-700" data-i18n="disease_upload_box">Click or drop leaf photo here</p>
+                <p class="text-[11px] text-slate-400 mt-1" data-i18n="disease_upload_formats">PNG, JPG, or WEBP (Max 10MB)</p>
+              </div>
+
+              <div id="disease-img-preview" class="hidden absolute inset-0 bg-slate-900">
+                <img id="disease-preview-element" src="" alt="Preview" class="w-full h-full object-cover">
+                <div id="scan-radar-overlay" class="hidden absolute inset-0 bg-black/40">
+                  <div class="scan-line"></div>
+                  <div class="absolute bottom-4 left-0 right-0 text-center text-xs font-bold text-white tracking-wider animate-pulse">
+                    ANALYZING LEAF TISSUE...
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <button id="btn-run-diagnosis" onclick="runDiseaseDiagnosis()" disabled 
+              class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2">
+              <i data-lucide="stethoscope" class="w-4 h-4"></i>
+              <span data-i18n="disease_btn_scan">Diagnose Leaf Health</span>
+            </button>
+          </div>
+
+          <!-- Sample Photo Shortcuts -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-xs font-bold text-slate-500 block mb-2" data-i18n="disease_sample_label">Or test instantly with sample infected leaves:</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="testSampleLeaf('sample_early_blight.jpg', 'Tomato')" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left text-xs font-bold text-amber-900 transition">
+                🍅 Tomato Blight
+              </button>
+              <button onclick="testSampleLeaf('sample_late_blight.jpg', 'Potato')" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-left text-xs font-bold text-rose-900 transition">
+                🥔 Potato Blight
+              </button>
+              <button onclick="testSampleLeaf('sample_healthy_leaf.jpg', 'Rice')" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-left text-xs font-bold text-emerald-900 transition">
+                🌾 Healthy Leaf
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Diagnosis Result Panel -->
+        <div class="lg:col-span-7">
+          <div id="disease-results-panel" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+            
+            <div class="flex items-start justify-between border-b border-slate-100 pb-5">
+              <div>
+                <span id="diag-crop-name" class="text-xs font-bold uppercase tracking-wider text-slate-400">Tomato Crop</span>
+                <h3 id="diag-disease-name" class="text-2xl font-black text-slate-900 mt-1">Early Blight (Alternaria solani)</h3>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <span id="diag-severity" class="px-3 py-1 rounded-full text-xs font-black bg-rose-100 text-rose-800">Severe</span>
+                <span id="diag-confidence" class="text-xs font-bold text-emerald-600">95% Match</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Identified Symptoms:</span>
+              <p id="diag-symptoms" class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-100 leading-relaxed"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <div class="flex items-center gap-2 text-emerald-800 font-bold text-xs uppercase mb-2">
+                  <i data-lucide="leaf" class="w-4 h-4"></i>
+                  <span data-i18n="disease_organic_cure">Natural & Organic Remedies</span>
+                </div>
+                <p id="diag-organic" class="text-xs text-emerald-900 leading-relaxed font-medium"></p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                <div class="flex items-center gap-2 text-amber-800 font-bold text-xs uppercase mb-2">
+                  <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                  <span data-i18n="disease_chemical_cure">Chemical Control & Dosage</span>
+                </div>
+                <p id="diag-chemical" class="text-xs text-amber-900 leading-relaxed font-medium"></p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+              <div class="flex items-center gap-2 text-blue-800 font-bold text-xs uppercase mb-1">
+                <i data-lucide="shield" class="w-4 h-4"></i>
+                <span data-i18n="disease_prevention_tips">Preventive Cultural Practices</span>
+              </div>
+              <p id="diag-prevention" class="text-xs text-blue-900 leading-relaxed"></p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+    <!-- ============================================== -->
+    <!-- VIEW 6: MANDI PRICE TRACKER -->
+    <!-- ============================================== -->
+    <section id="view-mandi" class="page-view hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900" data-i18n="nav_mandi">Live Mandi Price Discovery</h2>
+          <p class="text-sm text-slate-500">Agmarknet synchronized daily wholesale commodity modal rates across APMC mandis</p>
+        </div>
+        <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 self-start md:self-auto">
+          ● Synced: Today 06:00 AM
+        </span>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-3">
+        <div class="relative flex-1 w-full">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="mandi-search-input" placeholder="Search commodity, state or mandi..." 
+            class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium focus:bg-white focus:border-emerald-600 focus:outline-none">
+        </div>
+
+        <select id="mandi-filter-crop" class="w-full md:w-48 py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700">
+          <option value="">All Commodities</option>
+          <option value="Wheat">Wheat (गेहूं)</option>
+          <option value="Paddy">Paddy / Rice (धान)</option>
+          <option value="Onion">Red Onion (प्याज)</option>
+          <option value="Potato">Potato (आलू)</option>
+          <option value="Soybean">Soybean (सोयाबीन)</option>
+          <option value="Cotton">Cotton (कपास)</option>
+          <option value="Mustard">Mustard (सरसों)</option>
+        </select>
+
+        <select id="mandi-filter-state" class="w-full md:w-48 py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700">
+          <option value="">All States</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Haryana">Haryana</option>
+          <option value="Madhya Pradesh">Madhya Pradesh</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Karnataka">Karnataka</option>
+          <option value="Tamil Nadu">Tamil Nadu</option>
+          <option value="Gujarat">Gujarat</option>
+          <option value="Delhi">Delhi</option>
+        </select>
+      </div>
+
+      <div id="mandi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- VIEW 7: GOVERNMENT SCHEMES -->
+    <!-- ============================================== -->
+    <section id="view-schemes" class="page-view hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-black text-slate-900" data-i18n="schemes_title">Government Agricultural Subsidies & Schemes</h2>
+        <p class="text-sm text-slate-500" data-i18n="schemes_sub">
+          Discover direct DBT income support, subsidized solar pumps, affordable crop insurance, and low-interest credit facilities.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 text-xs font-bold">
+        <button data-category="all" class="scheme-category-btn active px-4 py-2 rounded-xl bg-emerald-600 text-white transition">All Schemes</button>
+        <button data-category="Administrative" class="scheme-category-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Administrative Schemes</button>
+        <button data-category="Technical" class="scheme-category-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Technical Schemes</button>
+        <button data-category="Legal" class="scheme-category-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Legal & Statutory Schemes</button>
+      </div>
+
+      <div id="schemes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Dayton Guidelines Schemes Matrix Table -->
+      <div class="pt-6 border-t border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+              <i data-lucide="table" class="w-5 h-5 text-emerald-600"></i>
+              <span>Dayton Guidelines Schemes Matrix (Objective & Authority Mapping)</span>
+            </h3>
+            <p class="text-xs text-slate-500">Official statutory classification mapping Scheme IDs to primary objectives and responsible nodal authorities.</p>
+          </div>
+          <span class="text-[11px] font-mono bg-emerald-50 text-emerald-800 font-bold px-2.5 py-1 rounded-lg border border-emerald-200">
+            Dayton v1.0.4 Standard
+          </span>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">
+                <th class="py-3 px-4">Scheme ID</th>
+                <th class="py-3 px-4">Scheme Title</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Primary Objective</th>
+                <th class="py-3 px-4">Responsible Authority</th>
+                <th class="py-3 px-4 text-right">Portal</th>
+              </tr>
+            </thead>
+            <tbody id="schemes-matrix-table-body" class="divide-y divide-slate-100">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  ﻿    <!-- ============================================== -->
+    <!-- VIEW 8: MARKET INTELLIGENCE & NET REALIZATION -->
+    <!-- ============================================== -->
+    <section id="view-market-intel" class="page-view hidden space-y-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+          <i data-lucide="scale" class="w-3.5 h-3.5"></i> True Net Realization & Multi-Channel Price Discovery
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Multi-Channel Price Intelligence Engine</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Stop relying solely on local mandis. Compare terminal markets, food processors, and digital trading channels. Our net realization calculator deducts your exact transport and handling costs so you know the real cash in hand.
+        </p>
+      </div>
+
+      <!-- Net Realization Calculator Bar -->
+      <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <h3 class="font-black text-slate-900 text-base flex items-center gap-2">
+            <i data-lucide="calculator" class="w-5 h-5 text-emerald-600"></i> Net In-Hand Realization Calculator
+          </h3>
+          <span class="text-xs font-bold text-slate-400">Dynamic Freight & Cess Deductions</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-bold text-slate-700">
+          <div>
+            <label class="block mb-1.5 text-slate-600">Select Crop Commodity:</label>
+            <select id="intel-crop-select" class="w-full py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 font-bold text-slate-800 focus:outline-none">
+              <option value="Wheat">Wheat (Sharbati)</option>
+              <option value="Basmati Paddy">Basmati Paddy (1121 Super)</option>
+              <option value="Red Onion">Red Onion (Nasik Medium)</option>
+              <option value="Mustard">Mustard (Sarson)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-1.5 text-slate-600">
+              <span>Farm Distance to Market:</span>
+              <span id="intel-dist-display" class="font-black text-emerald-700">25 km</span>
+            </div>
+            <input type="range" id="intel-distance-slider" min="5" max="150" step="5" value="25" class="w-full accent-emerald-600 cursor-pointer mt-1">
+          </div>
+
+          <div>
+            <label class="block mb-1.5 text-slate-600">Estimated Harvest Volume:</label>
+            <div class="flex items-center gap-2">
+              <input type="number" id="intel-qty-input" value="50" min="5" max="1000" class="w-full py-2 px-3 rounded-xl bg-slate-50 border border-slate-200 font-bold text-slate-800 focus:outline-none">
+              <span class="text-slate-500 font-normal text-xs">Quintals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Channel Price Comparison Cards -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-slate-900 text-lg">Cross-Channel Price & Deduction Comparison</h3>
+          <span class="text-xs font-bold text-emerald-700">Sorted by Net Realization</span>
+        </div>
+        <div id="channels-comparison-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+
+      <!-- Quality Standards Box -->
+      <div id="quality-specs-container"></div>
+
+      <!-- Institutional Buyer Demands Board -->
+      <div class="pt-6 border-t border-slate-200 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-bold mb-1">
+              <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Direct Corporate & Mill Contracts
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900">Institutional Buyer Procurement Demands</h3>
+            <p class="text-xs text-slate-500">Verified food processors and exporters with guaranteed payment terms and exact quality specs.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="buyer-demand-crop-filter" class="py-2 px-3 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700">
+              <option value="all">All Crops</option>
+              <option value="Wheat">Wheat</option>
+              <option value="Mustard">Mustard</option>
+              <option value="Basmati Paddy">Basmati</option>
+              <option value="Red Onion">Red Onion</option>
+              <option value="Yellow Soybean">Soybean</option>
+            </select>
+            <select id="buyer-demand-type-filter" class="py-2 px-3 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700">
+              <option value="all">All Buyer Types</option>
+              <option value="Processor">Food Processor</option>
+              <option value="Exporter">Exporter</option>
+              <option value="Retail">Retail / Chain</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="buyer-demands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- VIEW 9: FPO AGGREGATION & STORAGE DIRECTORY -->
+    <!-- ============================================== -->
+    <!-- VIEW: FPO & EXPORTS -->
+    <!-- ============================================== -->
+    <section id="view-fpo-storage" class="page-view hidden space-y-10">
+      
+      <!-- Quick Export & Reports Action Bar -->
+      <div class="bg-gradient-to-r from-purple-900 to-indigo-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-purple-200 text-xs font-bold mb-2">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> One-Click Data & Manifest Exports
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black leading-tight">Data Export & International Trade Portal</h3>
+          <p class="text-xs sm:text-sm text-purple-200 mt-1 max-w-2xl">Download live APMC price benchmarks and FPO export container packing lists in CSV, or view official APEDA export compliance standards.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="/api/export/mandi-csv" download class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-2 transition shadow-md">
+            <i data-lucide="sheet" class="w-4 h-4"></i>
+            <span data-i18n="btn_download_mandi_csv">Download Mandi Data (CSV)</span>
+          </a>
+          <a href="/api/export/fpo-manifest-csv" download class="px-4 py-2.5 rounded-xl bg-white text-purple-900 hover:bg-purple-50 text-xs font-bold flex items-center gap-2 transition shadow-md">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-purple-700"></i>
+            <span data-i18n="btn_download_manifest_csv">Export FPO Manifest (CSV)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Section 1: Global Agri-Exports & APEDA Hub -->
+      <div class="space-y-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold mb-2">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i> Global Cross-Border Trade & Letter of Credit
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="export_gateway_title">Global Agri-Exports & APEDA Trade Gateway</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="export_gateway_sub">
+            Direct international trade links connecting Indian FPO collectives with verified global importers in UAE, Singapore, UK, and Europe.
+          </p>
+        </div>
+
+        <div id="export-demands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Section 2: FPO Reefer Container Export Aggregation Lots -->
+      <div class="space-y-6 pt-6 border-t border-slate-200">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+            <i data-lucide="container" class="w-3.5 h-3.5"></i> High-Value Foreign Exchange Realization
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="export_fpo_lots_title">FPO Reefer & FCL Export Aggregation Lots</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="export_fpo_lots_sub">
+            Smallholders unite through FPOs to pack 20ft and 40ft refrigerated containers for high-value foreign exchange exports (+35% to +130% premium).
+          </p>
+        </div>
+
+        <div id="fpo-export-lots-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+
+      <!-- Section 3: Domestic Smallholder Lots -->
+      <div class="space-y-6 pt-6 border-t border-slate-200">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold mb-2">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i> Collective Bargaining & Volume Aggregation
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Domestic FPO Smallholder Collective Lots</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Individually, smallholders lack bargaining power and cannot supply 100-quintal truckloads required by corporate buyers. Pool your harvest with neighboring farmers to unlock institutional contract prices (+₹150 to ₹250/Q premium) and share logistics.
+          </p>
+        </div>
+
+        <div id="fpo-pools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+
+      <div class="space-y-6 pt-6 border-t border-slate-200">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-2">
+            <i data-lucide="warehouse" class="w-3.5 h-3.5"></i> Anti-Distress Sale Solution
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Warehousing & e-NWR Pledge Loans</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Need cash immediately after harvest? Don't dump your produce during seasonal harvest gluts. Store in WDRA accredited godowns and access instant 75% bank pledge loans at subsidized 7% interest.
+          </p>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="max-w-3xl mb-6">
+            <h3 class="text-xl font-black flex items-center gap-2">
+              <i data-lucide="piggy-bank" class="w-6 h-6 text-amber-400"></i> Distress Sale vs Storage & Loan Simulator
+            </h3>
+            <p class="text-xs text-slate-300 mt-1">Calculate how much extra profit you earn by taking an e-NWR pledge loan instead of selling immediately.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 text-xs">
+            <div>
+              <label class="block text-slate-300 mb-1 font-bold">Quantity (Quintals):</label>
+              <input type="number" id="distress-calc-qty" value="100" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-black text-sm focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-slate-300 mb-1 font-bold">Harvest Price Today (₹/Q):</label>
+              <input type="number" id="distress-calc-pnow" value="2250" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-black text-sm focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-slate-300 mb-1 font-bold">Expected Price in 3 Months (₹/Q):</label>
+              <input type="number" id="distress-calc-pfuture" value="2550" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-black text-sm focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-white/10 text-center">
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-[10px] uppercase tracking-wider text-rose-300 font-bold block">Distress Sale Today</span>
+              <span id="distress-res-immediate" class="text-xl font-black text-rose-400">₹225,000</span>
+              <span class="text-[10px] text-slate-400 block mt-0.5">Sold at harvest glut low</span>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-[10px] uppercase tracking-wider text-blue-300 font-bold block">75% Instant Bank Loan</span>
+              <span id="distress-res-loan" class="text-xl font-black text-blue-400">₹168,750</span>
+              <span class="text-[10px] text-slate-400 block mt-0.5">Instant cash in account</span>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold block">Future Value (Month 3)</span>
+              <span id="distress-res-future" class="text-xl font-black text-amber-400">₹255,000</span>
+              <span class="text-[10px] text-slate-400 block mt-0.5">Off-season rate</span>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-500/40">
+              <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold block">Net Farmer Gain</span>
+              <span id="distress-res-netgain" class="text-xl font-black text-emerald-400">+₹20,447</span>
+              <span class="text-[10px] text-emerald-200 block mt-0.5">After storage & interest</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg mb-4">WDRA Certified Warehouses & Cold Storages Near You</h3>
+          <div id="storage-facilities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- MODAL 1: AUTH (LOGIN / REGISTER) -->
+  <!-- ============================================== -->
+  <div id="auth-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('auth-modal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="user-check" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-black text-slate-900">Kisan Connect Portal</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Sign in to list crops or connect with verified farmers</p>
+      </div>
+
+      <!-- Quick Demo Login Buttons -->
+      <div class="p-3 bg-amber-50 rounded-2xl border border-amber-200 mb-5 text-center">
+        <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider block mb-1.5">⚡ 1-Click Demo Login</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="demoLogin('farmer')" class="py-1.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition">
+            Demo Farmer
+          </button>
+          <button type="button" onclick="demoLogin('buyer')" class="py-1.5 px-3 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 font-black text-xs transition">
+            Demo Buyer
+          </button>
+        </div>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number</label>
+          <input type="tel" id="login-phone" placeholder="e.g. 9876543210" required 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
+          Login to Account
+        </button>
+      </form>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 text-center">
+        <button type="button" onclick="document.getElementById('login-form').classList.toggle('hidden'); document.getElementById('register-form').classList.toggle('hidden');" 
+          class="text-xs font-bold text-emerald-700 hover:underline">
+          Switch: Login &harr; Register New Account
+        </button>
+      </div>
+
+      <form id="register-form" class="hidden space-y-3 mt-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-0.5">Full Name</label>
+          <input type="text" id="reg-name" placeholder="Ramesh Patel" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-0.5">Mobile Number</label>
+          <input type="tel" id="reg-phone" placeholder="9876543210" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-0.5">Account Role</label>
+          <select id="reg-role" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700">
+            <option value="farmer">Farmer (किसान - Sell Produce)</option>
+            <option value="buyer">Wholesale Buyer (व्यापारी - Buy Harvest)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-0.5">District / State</label>
+          <input type="text" id="reg-location" placeholder="Ludhiana, Punjab" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-0.5">Set Password</label>
+          <input type="password" id="reg-password" placeholder="Create password" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition">
+          Create Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL 2: ADD CROP LISTING -->
+  <!-- ============================================== -->
+  <div id="add-crop-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('add-crop-modal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-5">
+        <h3 class="text-xl font-black text-slate-900" data-i18n="add_crop_title">List Harvest for Sale</h3>
+        <p class="text-xs text-slate-500">Post your crop on the national marketplace for wholesale buyers</p>
+      </div>
+
+      <form id="add-crop-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="crop_name_lbl">Crop Name & Variety</label>
+          <input type="text" name="crop_name" placeholder="e.g. Sharbati Wheat, Basmati 1121" required 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="crop_category_lbl">Category</label>
+            <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700">
+              <option value="Grains">Grains & Cereals</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Pulses">Pulses & Legumes</option>
+              <option value="Oilseeds">Oilseeds</option>
+              <option value="Cash Crops">Cash Crops</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="crop_quantity_lbl">Quantity (Kilograms)</label>
+            <input type="number" step="1" name="quantity" placeholder="e.g. 1000" required 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="crop_price_lbl">Price (₹ / kg)</label>
+            <input type="number" step="0.5" name="price" placeholder="e.g. 24.50" required 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="crop_location_lbl">Farm Location</label>
+            <input type="text" name="location" placeholder="e.g. Ludhiana, Punjab" required 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="crop_desc_lbl">Harvest Quality Notes</label>
+          <textarea name="description" rows="2" placeholder="e.g. Moisture 10%, dried under sun, organic certified batch..." 
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="crop_image_lbl">Crop Photo</label>
+          <input type="file" name="image" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeModal('add-crop-modal')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition" data-i18n="btn_cancel">
+            Cancel
+          </button>
+          <button type="submit" id="add-crop-submit-btn" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition shadow-sm" data-i18n="btn_submit_crop">
+            Post Crop for Sale
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL 3: CONTACT FARMER -->
+  <!-- ============================================== -->
+  <div id="contact-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('contact-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="phone-call" class="w-7 h-7"></i>
+      </div>
+      
+      <h3 class="text-lg font-black text-slate-900" id="contact-crop-name">Crop</h3>
+      <p class="text-xs text-slate-500 mt-0.5">Farmer: <strong id="contact-farmer-name" class="text-slate-800">Name</strong></p>
+      
+      <div class="my-4 p-3 bg-slate-50 rounded-2xl border border-slate-200">
+        <span class="text-xs text-slate-400 block">Verified Mobile Number</span>
+        <span id="contact-farmer-phone" class="text-xl font-black text-emerald-800 tracking-wider">9876543210</span>
+      </div>
+
+      <div class="space-y-2">
+        <a id="contact-call-link" href="tel:" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+          <i data-lucide="phone" class="w-4 h-4"></i> Call Directly Now
+        </a>
+        <a id="contact-whatsapp-link" href="https://wa.me/" target="_blank" class="w-full py-3 bg-green-500 hover:bg-green-600 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL 4: SEND BUYER INQUIRY -->
+  <!-- ============================================== -->
+  <div id="inquiry-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('inquiry-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-4">
+        <h3 class="text-lg font-black text-slate-900">Send Purchase Inquiry</h3>
+        <p class="text-xs text-slate-500">For <span id="inquiry-modal-crop-name" class="font-bold text-emerald-700">Crop</span> to Farmer <span id="inquiry-modal-farmer-name" class="font-bold text-slate-700">Name</span></p>
+      </div>
+
+      <form id="inquiry-form" class="space-y-3">
+        <input type="hidden" id="inquiry-crop-id" value="">
+        
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Your Name / Trading Firm</label>
+          <input type="text" id="inquiry-buyer-name" placeholder="Kisan Mandi Traders" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Your Contact Phone</label>
+          <input type="tel" id="inquiry-buyer-phone" placeholder="9123456789" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Message to Farmer</label>
+          <textarea id="inquiry-message" rows="3" placeholder="I am looking to buy 50 quintals. Please let me know your best wholesale rate." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
+          Send Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+  <!-- ============================================== -->
+  ﻿  <!-- ============================================== -->
+  <!-- MODAL 5: SUPPLY CONTRACT COMMITMENT -->
+  <!-- ============================================== -->
+  <div id="supply-contract-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('supply-contract-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-4">
+        <h3 class="text-lg font-black text-slate-900">Commit Lot to Buyer Contract</h3>
+        <p class="text-xs text-slate-500">Buyer: <strong id="contract-modal-buyer-name" class="text-slate-800">ITC Sourcing</strong></p>
+        <p class="text-xs text-emerald-700 font-bold" id="contract-modal-crop-info">Wheat at ₹2580/Q</p>
+      </div>
+
+      <form id="supply-contract-form" class="space-y-3">
+        <input type="hidden" id="contract-demand-id" value="">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Farmer / FPO Name</label>
+          <input type="text" id="contract-farmer-name" placeholder="Ramesh Patel" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Contact Phone</label>
+          <input type="tel" id="contract-farmer-phone" placeholder="9876543210" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Committed Quantity (Quintals)</label>
+          <input type="number" step="0.1" id="contract-quantity" placeholder="e.g. 50" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
+          Confirm Procurement Commitment
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL 6: JOIN FPO POOL -->
+  <!-- ============================================== -->
+  <div id="join-pool-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('join-pool-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-4">
+        <h3 class="text-lg font-black text-slate-900">Pool Produce into FPO Lot</h3>
+        <p class="text-xs text-slate-500">Group: <strong id="join-pool-fpo-name" class="text-slate-800">Malwa Kisan FPO</strong></p>
+        <p class="text-xs text-purple-700 font-bold" id="join-pool-crop-info">Target ₹2560/Q</p>
+      </div>
+
+      <form id="join-pool-form" class="space-y-3">
+        <input type="hidden" id="join-pool-id" value="">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Farmer Name</label>
+          <input type="text" id="join-pool-farmer-name" placeholder="Ramesh Patel" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Contact Phone</label>
+          <input type="tel" id="join-pool-farmer-phone" placeholder="9876543210" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Quantity to Pool (Quintals)</label>
+          <input type="number" step="0.1" id="join-pool-quantity" placeholder="e.g. 15" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
+          Add My Produce to Bulk Lot
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: JOIN FPO EXPORT CONTAINER LOT -->
+  <!-- ============================================== -->
+  <div id="join-fpo-export-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('join-fpo-export-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-4">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-black uppercase mb-1">
+          <i data-lucide="ship" class="w-3 h-3"></i> APEDA Export Consignment
+        </div>
+        <h3 class="text-lg font-black text-slate-900" id="join-export-fpo-title">FPO Export Pool</h3>
+        <p class="text-xs text-slate-500" id="join-export-dest-info">Dubai (UAE) • Cavendish Banana</p>
+        <p class="text-xs text-emerald-700 font-bold mt-0.5" id="join-export-price-info">₹48.50 / kg</p>
+      </div>
+
+      <form id="join-fpo-export-form" class="space-y-3">
+        <input type="hidden" id="join-export-lot-id" value="">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Farmer / Member Name</label>
+          <input type="text" id="join-export-farmer-name" placeholder="Selvam Ramanathan" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-purple-600">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Contact Phone</label>
+          <input type="tel" id="join-export-farmer-phone" placeholder="9840223344" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-purple-600">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Village & District</label>
+          <input type="text" id="join-export-farmer-village" placeholder="Tiruchirappalli, Tamil Nadu" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-purple-600">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Quantity to Commit (Kilograms)</label>
+          <input type="number" step="10" min="50" id="join-export-quantity-kg" placeholder="e.g. 1500" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-purple-600">
+          <span class="text-[10px] text-slate-400 mt-1 block">Minimum export lot contribution: 50 kg</span>
+        </div>
+
+        <div class="p-3 bg-purple-50 border border-purple-100 rounded-xl text-[11px] text-purple-900">
+          <div class="font-bold flex items-center gap-1 mb-0.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-purple-700"></i> APEDA Phyto & MRL Compliance
+          </div>
+          <span>I certify that this harvest batch adheres to export residue limits and has not been treated with unauthorized pre-harvest chemicals.</span>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          Pledge Produce to Export Container
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: APEDA EXPORT CERTIFICATE SPECIFICATION -->
+  <!-- ============================================== -->
+  <div id="export-certificate-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('export-certificate-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white flex items-center justify-center">
+          <i data-lucide="award" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-[10px] font-black uppercase text-purple-700 tracking-wider">APEDA Export Quality Standard</span>
+          <h3 class="text-base font-black text-slate-900">Phytosanitary & Batch Assay Card</h3>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="flex justify-between p-2.5 bg-slate-50 rounded-xl">
+          <span class="text-slate-500 font-bold">Consignment ID:</span>
+          <span id="cert-doc-id" class="font-mono font-bold text-purple-700">APEDA/EXP-2026/01-FCL</span>
+        </div>
+        <div class="flex justify-between p-2.5 bg-slate-50 rounded-xl">
+          <span class="text-slate-500 font-bold">FPO Aggregator:</span>
+          <span id="cert-fpo-name" class="font-bold text-slate-800">Cauvery Delta FPO</span>
+        </div>
+        <div class="flex justify-between p-2.5 bg-slate-50 rounded-xl">
+          <span class="text-slate-500 font-bold">Export Commodity:</span>
+          <span id="cert-commodity" class="font-bold text-slate-800">Cavendish Banana</span>
+        </div>
+        <div class="flex justify-between p-2.5 bg-slate-50 rounded-xl">
+          <span class="text-slate-500 font-bold">Accredited Inspection Agency:</span>
+          <span id="cert-agency" class="font-bold text-slate-800">APEDA & SGS India</span>
+        </div>
+        <div class="flex justify-between p-2.5 bg-slate-50 rounded-xl">
+          <span class="text-slate-500 font-bold">Port of Destination:</span>
+          <span id="cert-destination" class="font-bold text-slate-800">Dubai (UAE)</span>
+        </div>
+      </div>
+
+      <div class="mt-4 p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-[11px] text-emerald-900 space-y-1">
+        <div class="font-bold flex items-center gap-1.5">
+          <i data-lucide="check-check" class="w-4 h-4 text-emerald-600"></i> International Compliance Cleared
+        </div>
+        <p class="text-emerald-800">Batch passed Gas Chromatography Mass Spectrometry (GC-MS) for zero heavy metals & pesticide residues within EU/Codex Alimentarius MRL tolerance.</p>
+      </div>
+
+      <div class="mt-5 flex gap-2">
+        <button onclick="window.print()" class="flex-1 py-2.5 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition">
+          <i data-lucide="printer" class="w-4 h-4"></i> Print Specification Sheet
+        </button>
+        <button onclick="closeModal('export-certificate-modal')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- KISAN SAHAYAK (AI CHATBOT) FLOATING DRAWER -->
+  <!-- ============================================== -->
+  <div class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40">
+    
+    <div id="chatbot-drawer" class="hidden mb-3 w-[calc(100vw-32px)] sm:w-96 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col h-[480px]">
+      <div class="bg-gradient-to-r from-emerald-800 to-green-700 p-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center font-black text-amber-300">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm leading-none">Kisan Sahayak (AI)</h4>
+            <span class="text-[10px] text-emerald-200 font-medium">Smart Agricultural Advisor</span>
+          </div>
+        </div>
+        <button onclick="toggleChatbot()" class="text-emerald-200 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto space-y-3">
+        <div class="flex gap-2 items-start">
+          <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 text-xs font-bold">KS</div>
+          <div class="p-3 rounded-2xl rounded-tl-none bg-slate-100 text-slate-800 text-xs leading-relaxed" data-i18n="bot_greeting">
+            Namaste Kisan Bhai! Ask me anything about fertilizers, seeds, pest control, or selling your crop.
+          </div>
+        </div>
+      </div>
+
+      <div class="px-3 py-2 bg-slate-50 border-t border-slate-100 flex gap-1.5 overflow-x-auto text-[11px] font-medium text-slate-700 whitespace-nowrap">
+        <button onclick="sendChatMessage(t('bot_quick_1'))" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="bot_quick_1">Urea dosage guide</button>
+        <button onclick="sendChatMessage(t('bot_quick_2'))" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="bot_quick_2">Wheat rust treatment</button>
+        <button onclick="sendChatMessage(t('bot_quick_3'))" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="bot_quick_3">PM-Kisan status</button>
+      </div>
+
+      <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2">
+        <input type="text" id="chatbot-input" data-i18n-ph="bot_input_ph" placeholder="Ask farming question..." 
+          class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-emerald-600">
+        <button onclick="sendChatMessage()" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 transition">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <button onclick="toggleChatbot()" class="chatbot-bubble w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-xl border-2 border-white cursor-pointer ml-auto">
+      <i data-lucide="message-square-plus" class="w-7 h-7"></i>
+    </button>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MOBILE BOTTOM NAVIGATION (PHONES) -->
+  <!-- ============================================== -->
+  <nav class="md:hidden mobile-bottom-nav flex items-center justify-around py-2 border-t border-slate-200 text-[10px] font-bold text-slate-500">
+    <button onclick="navigateTo('home')" class="flex flex-col items-center gap-1 focus:text-emerald-700">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span data-i18n="nav_home">Home</span>
+    </button>
+    <button onclick="navigateTo('dashboard')" class="flex flex-col items-center gap-1 focus:text-emerald-700">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span data-i18n="nav_dashboard">Dash</span>
+    </button>
+    <button onclick="navigateTo('marketplace')" class="flex flex-col items-center gap-1 focus:text-emerald-700">
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+      <span data-i18n="nav_marketplace">Market</span>
+    </button>
+    <button onclick="navigateTo('diagnosis')" class="flex flex-col items-center gap-1 text-emerald-700 font-black">
+      <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center -mt-3 shadow-md">
+        <i data-lucide="scan" class="w-4 h-4"></i>
+      </div>
+      <span>Doctor</span>
+    </button>
+    <button onclick="navigateTo('mandi')" class="flex flex-col items-center gap-1 focus:text-emerald-700">
+      <i data-lucide="trending-up" class="w-5 h-5"></i>
+      <span data-i18n="nav_mandi">Mandi</span>
+    </button>
+    <button onclick="navigateTo('market-intel')" class="flex flex-col items-center gap-1 focus:text-emerald-700">
+      <i data-lucide="scale" class="w-5 h-5"></i>
+      <span>Intel</span>
+    </button>
+    <button onclick="navigateTo('fpo-storage')" class="flex flex-col items-center gap-1 focus:text-emerald-700">
+      <i data-lucide="warehouse" class="w-5 h-5"></i>
+      <span>FPO</span>
+    </button>
+    <button onclick="navigateTo('my-crops')" class="flex flex-col items-center gap-1 focus:text-emerald-700">
+      <i data-lucide="sprout" class="w-5 h-5"></i>
+      <span data-i18n="nav_my_crops">My Crops</span>
+    </button>
+  </nav>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- SCRIPTS -->
+  <script src="/static/js/translations.js?v=2.1.0"></script>
+  <script src="/static/js/auth.js?v=2.1.0"></script>
+  <script src="/static/js/weather_mandi.js?v=2.1.0"></script>
+  <script src="/static/js/marketplace.js?v=2.1.0"></script>
+  <script src="/static/js/disease.js?v=2.1.0"></script>
+  <script src="/static/js/chatbot.js?v=2.1.0"></script>
+  <script src="/static/js/market_intel.js?v=2.1.0"></script>
+  <script src="/static/js/app.js?v=2.1.0"></script>
+</body>
+</html>
